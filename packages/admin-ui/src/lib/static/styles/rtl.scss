@@ -1,4 +1,31 @@
 // This file contains overrides to handle specific layout/display issues when in a right-to-left language.
+
+// Persian/Arabic typography: the default Inter webfont has no Arabic-script glyphs,
+// so RTL languages fall back to the browser's system font. Apply the self-hosted
+// Vazirmatn webfont (SIL OFL 1.1) instead, which is a popular, high-quality free
+// Persian/Arabic typeface. Scoped to `[dir="rtl"]` so LTR languages keep Inter.
+// The selector also matches the standalone `[dir="rtl"]` wrappers used by modals,
+// dropdown menus and notifications, not just the main `.app-container`.
+[dir="rtl"] {
+    // Clarity / CDS typography tokens (used by `[cds-text]` elements).
+    --clr-metropolis-font-family: 'Vazirmatn', Inter, sans-serif;
+    --clr-body-font: 'Vazirmatn', Inter, sans-serif;
+    --clr-font: 'Vazirmatn', Inter, sans-serif;
+    --clr-display-font: 'Vazirmatn', Inter, sans-serif;
+    --cds-global-typography-font-family: 'Vazirmatn', Inter, sans-serif;
+    --cds-global-typography-header-font-family: 'Vazirmatn', Inter, sans-serif;
+
+    &,
+    p:not([cds-text]),
+    h1:not([cds-text]), h2:not([cds-text]), h3:not([cds-text]),
+    h4:not([cds-text]), h5:not([cds-text]), h6:not([cds-text]),
+    .p0:not([cds-text]), .p1:not([cds-text]), .p2:not([cds-text]),
+    .p3:not([cds-text]), .p4:not([cds-text]), .p5:not([cds-text]), .p6:not([cds-text]),
+    input, textarea, select, button, .btn {
+        font-family: 'Vazirmatn', Inter, sans-serif !important;
+    }
+}
+
 .app-container[dir="rtl"] {
     .nav-group-header {
         font-size: 20px !important;
